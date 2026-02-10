@@ -3,28 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon | Portfolio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background: linear-gradient(to right, rgb(151, 223, 151), rgb(75, 223, 75), rgb(3, 111, 3));
-            color: white;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-        .message {
-            font-size: 2rem;
-            font-weight: bold;
-        }
-    </style>
+    <title>Pranish Timsina | Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
     <div class="container">
-        <h1 class="display-4">Hi My Name is Pranish Timsina..</h1>
-        <div class="message">Website Under Development</div>
+        <a class="navbar-brand fw-bold" href="#">Pranish Timsina</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            </ul>
+        </div>
     </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero d-flex align-items-center">
+    <div class="container text-center">
+        <img src="profile_pic.png" alt="Pranish Timsina" class="profile-img mb-3">
+        <h1 class="fw-bold">Hi, I'm Pranish Timsina 👋</h1>
+        <p class="lead">Python & Django Developer | AI and Data Enthusiast</p>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="card shadow-lg p-4 border-0">
+            <h2 class="mb-3 text-center">About Me</h2>
+            <p class="text-center">
+                I am a passionate backend developer with strong experience in Python, Django, 
+                and REST APIs. I enjoy building scalable web applications and solving real-world 
+                problems using clean and efficient code. My current focus is on backend systems, 
+                APIs, and AI-powered applications.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">Skills</h2>
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card skill-card text-center shadow border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">Python</h5>
+                        <p class="card-text">
+                            Strong understanding of Python programming, OOP concepts,
+                            and backend logic.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card skill-card text-center shadow border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">Django</h5>
+                        <p class="card-text">
+                            Experience building full-stack web applications with Django,
+                            authentication, and ORM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card skill-card text-center shadow border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">REST API</h5>
+                        <p class="card-text">
+                            Skilled in creating secure and scalable REST APIs using Django REST Framework.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Projects</h2>
+        <div class="row justify-content-center">
+
+            <div class="col-md-8">
+                <div class="card project-card shadow-lg border-0">
+                    <div class="card-body">
+                        <h4 class="card-title">AI Job Hiring System</h4>
+                        <p class="card-text">
+                            An intelligent job hiring and recruitment system that automates candidate 
+                            shortlisting using AI. The system analyzes resumes, matches skills with 
+                            job requirements, and provides insights for recruiters through analytics 
+                            dashboards. Built using Django, REST APIs, and AI-based logic.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">© 2026 Pranish Timsina | All Rights Reserved</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
