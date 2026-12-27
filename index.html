@@ -63,16 +63,6 @@ h1{font-size:clamp(2.1rem,5vw,3.6rem);min-height:2.4em}
 .js .item{opacity:0;transform:translateX(-50px)}
 .js .item.r{transform:translateX(50px)}
 .js .item.show{opacity:1;transform:none}
-@media(min-width:761px){
-.htl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 64px auto;column-gap:24px}
-.htl::before,.htl .fill{position:static;left:0;grid-row:2;grid-column:1/-1;align-self:center;height:4px;margin:0}
-.htl::before{width:100%}
-.htl .fill{position:relative;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:1}
-.htl .item{width:auto;margin:0;grid-column:1;grid-row:1;align-self:end}
-.htl .item.r{grid-column:2;grid-row:3;align-self:start}
-.htl .item::after{left:50%;right:auto;margin-left:-9px;top:auto;bottom:-42px;z-index:2}
-.htl .item.r::after{top:-42px;bottom:auto}
-}
 @media(max-width:760px){
 .tl::before,.fill{left:8px}
 .item,.item.r{width:auto;margin-left:36px}
@@ -97,6 +87,9 @@ section{padding:52px 0}
 .links a{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.row{width:auto;flex-wrap:wrap}.skill{margin-bottom:12px}.dup{display:none}}
+.job{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--a);border-radius:16px;padding:24px 28px;margin-bottom:22px;transition:opacity .7s,transform .7s}
+.js .job{opacity:0;transform:translateY(30px)}
+.js .job.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -142,9 +135,9 @@ section{padding:52px 0}
 
 <section id="experience">
   <h2>Experience</h2>
-  <div class="tl htl"><div class="fill"></div>
-    <div class="item job"><time>Jun 2026 – Aug 2026</time><h3>QA Intern, Buxbyte Inc</h3><ul><li>Gained practical experience in software quality assurance and web application testing.</li><li>Performed functional testing, API testing and validation of web application features.</li><li>Identified, documented and reported software defects.</li><li>Developed an understanding of software development and testing workflows.</li></ul></div>
-    <div class="item job r"><time>Oct 2023 – Mar 2024</time><h3>Content Writing &amp; SEO</h3><ul><li>Created SEO-optimized content for web platforms.</li><li>Used WordPress to manage and publish digital content.</li></ul></div>
+  <div class="xp">
+    <div class="job"><time>Jun 2026 – Aug 2026</time><h3>QA Intern, Buxbyte Inc</h3><ul><li>Gained practical experience in software quality assurance and web application testing.</li><li>Performed functional testing, API testing and validation of web application features.</li><li>Identified, documented and reported software defects.</li><li>Developed an understanding of software development and testing workflows.</li></ul></div>
+    <div class="job"><time>Oct 2023 – Mar 2024</time><h3>Content Writing &amp; SEO</h3><ul><li>Created SEO-optimized content for web platforms.</li><li>Used WordPress to manage and publish digital content.</li></ul></div>
   </div>
 </section>
 </main>
@@ -199,15 +192,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(type, 18
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), {threshold: .2});
-  document.querySelectorAll('.item').forEach(j => io.observe(j));
+  document.querySelectorAll('.item, .job').forEach(j => io.observe(j));
 }
 function grow() {
   document.querySelectorAll('.tl').forEach(t => {
     const r = t.getBoundingClientRect(), f = t.querySelector('.fill');
     const d = Math.max(0, Math.min(r.height, innerHeight * .75 - r.top));
-    const flat = t.classList.contains('htl') && innerWidth > 760;
-    f.style.height = flat ? '' : d + 'px';
-    f.style.width = flat ? d / r.height * 100 + '%' : '';
+    f.style.height = d + 'px';
   });
 }
 addEventListener('scroll', grow, {passive: true});
