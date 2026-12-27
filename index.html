@@ -1,135 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pranish Timsina | Portfolio</title>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranish Timsina | IT Student and AI Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6ff;--card:#fff;--ink:#131a35;--mute:#525b7a;--line:#d5dcf2;--a:#4338ca;--b:#0f766e;--c:#c2410c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1128;--card:#171d3d;--ink:#eef0ff;--mute:#aab1d4;--line:#2c3463;--a:#a5b4fc;--b:#5eead4;--c:#fdba74}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1128;--card:#171d3d;--ink:#eef0ff;--mute:#aab1d4;--line:#2c3463;--a:#a5b4fc;--b:#5eead4;--c:#fdba74}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:32px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+section{padding:72px 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+nav div{display:flex;gap:20px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;min-height:82vh}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);min-height:2.4em}
+#typed{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cur{color:var(--c);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--mute);max-width:54ch;margin:14px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:2px solid var(--a);border-radius:40px;padding:9px 20px;font-weight:600}
+.btn.fill{background:var(--a);color:var(--bg)}
+.art{position:relative;max-width:420px;width:100%;justify-self:end}
+.code{background:#111738;color:#dfe4ff;border-radius:18px;padding:22px;font:14px/1.9 ui-monospace,Consolas,monospace;transform:rotate(2deg);box-shadow:14px 14px 0 var(--a);white-space:pre;overflow-x:auto}
+.code b{color:#c4b5fd;font-weight:400}.code i{color:#5eead4;font-style:normal}
+.chip{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1.5rem;color:var(--b);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.row{display:flex;width:max-content;animation:move 30s linear infinite;padding:8px 0}
+.row.rev{animation-direction:reverse}
+.marq{overflow:hidden}.marq:hover .row{animation-play-state:paused}
+@keyframes move{to{transform:translateX(-50%)}}
+.skill{display:flex;gap:10px;align-items:center;margin-right:16px;padding:12px 22px;background:var(--card);border:1px solid var(--line);border-radius:40px;font-weight:600;white-space:nowrap}
+.skill i{color:var(--a);font-size:1.25rem}.rev .skill i{color:var(--b)}
+.tl{position:relative}
+.tl::before,.fill{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:4px}
+.tl::before{bottom:0;background:var(--line)}
+.fill{height:0;background:linear-gradient(var(--a),var(--b),var(--c))}
+.item{position:relative;width:calc(50% - 40px);margin-bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:opacity .7s,transform .7s}
+.item.r{margin-left:auto}
+.item::after{content:"";position:absolute;top:28px;right:-50px;width:18px;height:18px;border-radius:50%;background:var(--t,var(--b));border:4px solid var(--bg)}
+.item.r::after{right:auto;left:-50px}
+.p{--t:var(--a);border-top:6px solid var(--t)}
+.p.r{--t:var(--b)}
+.p>i{font-size:2rem;color:var(--t)}
+.p h3{margin:14px 0 8px;font-size:1.3rem}
+.p p,.job ul{color:var(--mute)}
+.p small{color:var(--t);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:.82rem;border:1px solid var(--line);border-radius:20px;padding:2px 11px}
+.job time{color:var(--a);font-weight:600}
+.job ul{padding-left:18px;margin-top:10px}
+.js .item{opacity:0;transform:translateX(-50px)}
+.js .item.r{transform:translateX(50px)}
+.js .item.show{opacity:1;transform:none}
+@media(min-width:761px){
+.htl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 64px auto;column-gap:24px}
+.htl::before,.htl .fill{position:static;left:0;grid-row:2;grid-column:1/-1;align-self:center;height:4px;margin:0}
+.htl::before{width:100%}
+.htl .fill{position:relative;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:1}
+.htl .item{width:auto;margin:0;grid-column:1;grid-row:1;align-self:end}
+.htl .item.r{grid-column:2;grid-row:3;align-self:start}
+.htl .item::after{left:50%;right:auto;margin-left:-9px;top:auto;bottom:-42px;z-index:2}
+.htl .item.r::after{top:-42px;bottom:auto}
+}
+@media(max-width:760px){
+.tl::before,.fill{left:8px}
+.item,.item.r{width:auto;margin-left:36px}
+.item::after,.item.r::after{left:-37px;right:auto}
+}
+footer{text-align:center;padding:72px 22px 36px;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 36px}
+.links a{display:flex;gap:9px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px;min-height:0}.art{justify-self:center;margin-top:12px;padding-right:14px}}
+html{scroll-padding-top:110px}
+nav div{align-items:center;flex-wrap:wrap}
+#theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1.05rem}
+#theme:focus-visible{outline:3px solid var(--c)}
+.marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hero>*{min-width:0}
+.links a{overflow-wrap:anywhere}
+@media(max-width:480px){
+body{font-size:16px}
+nav div{gap:14px;width:100%;justify-content:space-between;font-size:.95rem}
+section{padding:52px 0}
+.code{font-size:12px;padding:16px}
+.links a{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.row{width:auto;flex-wrap:wrap}.skill{margin-bottom:12px}.dup{display:none}}
+</style>
 </head>
 <body>
+<nav><div class="wrap" style="width:100%;color:var(--ink)"><strong>Pranish Timsina</strong><div><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch light or dark mode"><i class="fa-solid fa-circle-half-stroke"></i></button></div></div></nav>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#">Pranish Timsina</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1 aria-label="Hi, I'm Pranish Timsina. Welcome to my portfolio."><span id="typed" aria-hidden="true">Hi, I’m Pranish Timsina</span><span class="cur" aria-hidden="true">|</span></h1>
+    <p>I’m an IT student and AI developer from Kathmandu. I build web applications and AI tools with Python, Django and LLMs, and I test them with a QA mindset, so ideas turn into software that is useful and reliable.</p>
+    <div class="btns"><a class="btn fill" href="#projects">View my projects</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+<div class="code"><b>class</b> <i>Developer</i>:
+    name = <i>"Pranish"</i>
+    stack = [<i>"Python"</i>, <i>"Django"</i>,
+             <i>"LangChain"</i>]
 
-<!-- Hero Section -->
-<section class="hero d-flex align-items-center">
-    <div class="container text-center">
-        <img src="profile_pic.png" alt="Pranish Timsina" class="profile-img mb-3">
-        <h1 class="fw-bold">Hi, I'm Pranish Timsina 👋</h1>
-        <p class="lead">Python & Django Developer | AI and Data Enthusiast</p>
-    </div>
+    <b>def</b> build(self, idea):
+        <b>return</b> <i>f"Smart {idea}"</i></div>
+    <span class="chip" style="top:-32px;right:0"><i class="fa-solid fa-robot"></i></span>
+    <span class="chip" style="bottom:-36px;left:-8px;animation-delay:-2s"><i class="fa-brands fa-python"></i></span>
+  </div>
+</section>
+</main>
+
+<section id="skills">
+  <div class="wrap"><h2>Skills</h2></div>
+  <div class="wrap"><div class="marq"><div class="row" id="r1"></div></div>
+  <div class="marq"><div class="row rev" id="r2"></div></div></div>
 </section>
 
-<!-- About Section -->
-<section id="about" class="py-5">
-    <div class="container">
-        <div class="card shadow-lg p-4 border-0">
-            <h2 class="mb-3 text-center">About Me</h2>
-            <p class="text-center">
-                I am a passionate backend developer with strong experience in Python, Django, 
-                and REST APIs. I enjoy building scalable web applications and solving real-world 
-                problems using clean and efficient code. My current focus is on backend systems, 
-                APIs, and AI-powered applications.
-            </p>
-        </div>
-    </div>
+<main class="wrap">
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="tl"><div class="fill"></div>
+    <article class="item p"><i class="fa-solid fa-comments"></i><h3>RAG-Based Question Answering System</h3><p>Answers questions from your own documents by retrieving relevant passages and passing them to a language model.</p><div class="tags"><span>Python</span><span>LangChain</span><span>LLM</span><span>Vector Database</span><span>RAG</span></div></article>
+    <article class="item p r"><i class="fa-solid fa-briefcase"></i><h3>AI-Powered Job Hiring System</h3><p>A hiring platform that connects job seekers and recruiters, with AI support for matching candidates to roles.</p><div class="tags"><span>Python</span><span>Django</span><span>SQL</span><span>REST API</span><span>AI</span></div></article>
+    <article class="item p"><i class="fa-solid fa-diagram-project"></i><h3>AI Research Assistant Agent</h3><p>An agent that plans a research question, gathers sources and writes a summary with references.</p><div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Pinecone</span></div><small></small></article>
+    <article class="item p r"><i class="fa-solid fa-list-check"></i><h3>Task Manager REST API</h3><p>A secure backend with user login, task tracking, tests and clear API documentation.</p><div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>GitHub</span></div><small></small></article>
+  </div>
 </section>
 
-<!-- Skills Section -->
-<section id="skills" class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-4">Skills</h2>
-        <div class="row g-4">
-
-            <div class="col-md-4">
-                <div class="card skill-card text-center shadow border-0">
-                    <div class="card-body">
-                        <h5 class="card-title">Python</h5>
-                        <p class="card-text">
-                            Strong understanding of Python programming, OOP concepts,
-                            and backend logic.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card skill-card text-center shadow border-0">
-                    <div class="card-body">
-                        <h5 class="card-title">Django</h5>
-                        <p class="card-text">
-                            Experience building full-stack web applications with Django,
-                            authentication, and ORM.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card skill-card text-center shadow border-0">
-                    <div class="card-body">
-                        <h5 class="card-title">REST API</h5>
-                        <p class="card-text">
-                            Skilled in creating secure and scalable REST APIs using Django REST Framework.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="tl htl"><div class="fill"></div>
+    <div class="item job"><time>Jun 2026 – Aug 2026</time><h3>QA Intern, Buxbyte Inc</h3><ul><li>Gained practical experience in software quality assurance and web application testing.</li><li>Performed functional testing, API testing and validation of web application features.</li><li>Identified, documented and reported software defects.</li><li>Developed an understanding of software development and testing workflows.</li></ul></div>
+    <div class="item job r"><time>Oct 2023 – Mar 2024</time><h3>Content Writing &amp; SEO</h3><ul><li>Created SEO-optimized content for web platforms.</li><li>Used WordPress to manage and publish digital content.</li></ul></div>
+  </div>
 </section>
+</main>
 
-<!-- Projects Section -->
-<section id="projects" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-4">Projects</h2>
-        <div class="row justify-content-center">
-
-            <div class="col-md-8">
-                <div class="card project-card shadow-lg border-0">
-                    <div class="card-body">
-                        <h4 class="card-title">AI Job Hiring System</h4>
-                        <p class="card-text">
-                            An intelligent job hiring and recruitment system that automates candidate 
-                            shortlisting using AI. The system analyzes resumes, matches skills with 
-                            job requirements, and provides insights for recruiters through analytics 
-                            dashboards. Built using Django, REST APIs, and AI-based logic.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2026 Pranish Timsina | All Rights Reserved</p>
+<footer id="contact">
+  <h2>Let’s work together</h2>
+  <p>Have a project or an opportunity? Send me a message.</p>
+  <div class="links">
+    <a class="btn" href="mailto:pranisht01@gmail.com"><i class="fa-solid fa-envelope"></i>pranisht01@gmail.com</a>
+    <a class="btn" href="tel:+9779861293635"><i class="fa-solid fa-phone"></i>+977 9861293635</a>
+    <a class="btn" href="https://github.com/Pranisht03" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/pranish-timsina-730656201/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+  </div>
+  <p><i class="fa-solid fa-location-dot"></i> Kathmandu, Nepal</p>
 </footer>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Skills: edit these lists to add or remove items. Format: [name, icon]
+const rows = {
+  r1: [['Python','fab fa-python'],['SQL','fas fa-database'],['Django','fas fa-server'],['FastAPI','fas fa-bolt'],['REST APIs','fas fa-plug'],['PostgreSQL','fas fa-database'],['HTML','fab fa-html5'],['CSS','fab fa-css3-alt']],
+  r2: [['LLMs','fas fa-brain'],['RAG','fas fa-magnifying-glass'],['LangChain','fas fa-link'],['LangGraph','fas fa-diagram-project'],['Pinecone','fas fa-cubes'],['Prompt Engineering','fas fa-wand-magic-sparkles'],['Git','fab fa-git-alt'],['GitHub','fab fa-github']]
+};
+for (const id in rows) {
+  const html = dup => rows[id].map(([n,i]) => `<span class="skill${dup}"><i class="${i}" aria-hidden="true"></i>${n}</span>`).join('');
+  document.getElementById(id).innerHTML = html('') + html(' dup');
+}
 
+// Light / dark button
+const root = document.documentElement;
+try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+document.getElementById('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+};
+
+// Typing headline
+const el = document.getElementById('typed');
+const lines = ['Hi, I’m Pranish Timsina', 'Welcome to my Portfolio'];
+let line = 0, pos = lines[0].length, del = true;
+function type() {
+  pos += del ? -1 : 1;
+  el.textContent = lines[line].slice(0, pos);
+  let wait = del ? 40 : 90;
+  if (!del && pos === lines[line].length) { del = true; wait = 1600; }
+  else if (del && pos === 0) { del = false; line = (line + 1) % lines.length; wait = 350; }
+  setTimeout(type, wait);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(type, 1800);
+
+// Timeline: reveal cards and fill the line while scrolling
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), {threshold: .2});
+  document.querySelectorAll('.item').forEach(j => io.observe(j));
+}
+function grow() {
+  document.querySelectorAll('.tl').forEach(t => {
+    const r = t.getBoundingClientRect(), f = t.querySelector('.fill');
+    const d = Math.max(0, Math.min(r.height, innerHeight * .75 - r.top));
+    const flat = t.classList.contains('htl') && innerWidth > 760;
+    f.style.height = flat ? '' : d + 'px';
+    f.style.width = flat ? d / r.height * 100 + '%' : '';
+  });
+}
+addEventListener('scroll', grow, {passive: true});
+addEventListener('resize', grow);
+grow();
+</script>
 </body>
 </html>
